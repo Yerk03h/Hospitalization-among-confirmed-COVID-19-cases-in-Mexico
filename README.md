@@ -6,14 +6,16 @@ This project explores whether age, sex, and recorded medical conditions can help
 
 The full model achieves **76.97% test accuracy**, but identifies **39.76% of hospitalized patients** at a probability threshold of 0.5. This gap shows why accuracy alone gives an incomplete picture when the outcome classes are uneven.
 
-The numerical results below come from the accompanying report. This README documents the supplied script and its recorded results.
+The numerical results below come from the [illustrated report](report.pdf). The public source dataset has 1,048,575 patient records and 21 original variables. After selecting confirmed cases with a recorded care type, 391,979 records remain. Each row represents one patient record.
+
+**Main result and key plot.** The model correctly classified 76.97% of test records, while identifying 39.76% of hospitalized patients. The [correlation heatmap and evaluation figures in the report](report.pdf) show the relationships and errors behind these results.
 
 ## Project files
 
 | File | Purpose |
 | --- | --- |
-| `HW2_Bekbatyr_Yerkebulan(1).py` | Complete analysis, preprocessing, model fitting, and evaluation |
-| `HW2_Bekbatyr_Yerkebulan(2).pdf` | Written report with methodology, figures, coefficients, and results |
+| `code_part.py` | Complete analysis, preprocessing, model fitting, and evaluation |
+| `report.pdf` | Written report with methodology, figures, coefficients, and results |
 | `Covid Data.csv` | Required input dataset, obtained separately |
 | `HW2_correlation_heatmap.png` | Figure generated when the script runs |
 
@@ -40,14 +42,14 @@ Use a Python environment with pandas, NumPy, Matplotlib, seaborn, and scikit-lea
 
 ```bash
 python3 -m pip install pandas numpy matplotlib seaborn scikit-learn
-python3 "HW2_Bekbatyr_Yerkebulan(1).py"
+python3 "code_part.py"
 ```
 
-Run these commands from the folder containing the script and CSV. Adjust the script filename in the command if you rename it.
+Run these commands from the folder containing `code_part.py` and the downloaded `Covid Data.csv`.
 
 The script prints data checks, correlations, coefficients, odds ratios, example probabilities, a confusion matrix, accuracy, and regularization comparisons. It saves the correlation heatmap as a PNG. The `# %%` comments also divide the script into cells for compatible editors.
 
-Package versions are unpinned. Minor numerical differences may occur across environments. The input CSV is required to reproduce the results and was absent from the supplied project attachments.
+Package versions are unpinned. Minor numerical differences may occur across environments. The input CSV is available from the linked Kaggle source and is required for a fresh run.
 
 ## Code walkthrough
 
@@ -271,6 +273,10 @@ The script prints accuracy and the confusion matrix. Recall is explained in the 
 - **Evaluation could be expanded.** Precision, F1, precision–recall curves, ROC AUC, and probability calibration would answer questions that accuracy alone leaves open.
 - **The script is an analysis workflow.** It does not save the fitted models, imputation values, or scaler. Reusable prediction would require preserving those fitted components together.
 - **Reproduction requires the source data.** The report supplies recorded results, while a fresh end-to-end execution requires the separately downloaded CSV and compatible package versions.
+
+## What I learned
+
+I learned to evaluate recall alongside accuracy when the outcome classes are uneven. The model missed 60.24% of hospitalized patients at the 0.5 threshold, so I would assess thresholds using validation data before choosing one for an application.
 
 ## Author
 
